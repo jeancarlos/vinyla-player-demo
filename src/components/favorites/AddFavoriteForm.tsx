@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import { MAX_NOTE_LENGTH } from '@/utils/constants'
 import type { Track } from '@/types/music'
 
-interface AddFavoriteFormProps {
+export interface AddFavoriteFormProps {
   existingFavorites: Track[]
   onAdd: (track: Track, note?: string) => boolean
   onClose: () => void
