@@ -14,7 +14,10 @@ import { lazy, type ComponentType } from 'react'
  *    fetches fresh HTML with updated chunk references.
  * 3. Uses sessionStorage to prevent infinite reload loops.
  */
-export function lazyWithRetry<T extends ComponentType<unknown>>(
+export function lazyWithRetry<
+  Props = unknown,
+  T extends ComponentType<Props> = ComponentType<Props>,
+>(
   importFn: () => Promise<{ default: T }>,
   chunkName: string,
   maxRetries = 2
@@ -22,7 +25,7 @@ export function lazyWithRetry<T extends ComponentType<unknown>>(
   return lazy(async () => retryImport(importFn, chunkName, maxRetries))
 }
 
-async function retryImport<T extends ComponentType<unknown>>(
+async function retryImport<T>(
   importFn: () => Promise<{ default: T }>,
   chunkName: string,
   retriesLeft: number

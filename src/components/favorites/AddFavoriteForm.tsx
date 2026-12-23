@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import { MAX_NOTE_LENGTH } from '@/utils/constants'
 import type { Track } from '@/types/music'
 
-interface AddFavoriteFormProps {
+export interface AddFavoriteFormProps {
   existingFavorites: Track[]
   onAdd: (track: Track, note?: string) => boolean
   onClose: () => void
@@ -31,7 +31,7 @@ export function AddFavoriteForm({ existingFavorites, onAdd, onClose }: AddFavori
     () =>
       z.object({
         track: z.custom<Track>((val) => val !== null && typeof val === 'object' && 'uri' in val, {
-          message: t('favorites.trackRequired'),
+          error: t('favorites.trackRequired'),
         }),
         note: z.string().max(MAX_NOTE_LENGTH, t('favorites.noteTooLong')),
       }),

@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react'
+import { Suspense, useState, useRef, useCallback } from 'react'
 import { Music, Plus, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
@@ -8,10 +8,18 @@ import { useFavorites } from '@/hooks/useFavorites'
 import { usePopoverDismiss } from '@/hooks/usePopoverDismiss'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { useToast } from '@/components/ui/toast'
-import { AddFavoriteForm } from '@/components/favorites/AddFavoriteForm'
+import { lazyWithRetry } from '@/utils/lazyWithRetry'
+import type { AddFavoriteFormProps } from '@/components/favorites/AddFavoriteForm'
 import { NoteEditor } from '@/components/favorites/NoteEditor'
 import { TrackRow } from '@/components/shared/TrackRow'
 import type { Track } from '@/types/music'
+
+const AddFavoriteForm = lazyWithRetry<AddFavoriteFormProps>(
+  async () => ({
+    default: (await import('@/components/favorites/AddFavoriteForm')).AddFavoriteForm,
+  }),
+  'AddFavoriteForm'
+)
 
 interface AddButtonProps {
   existingFavorites: Track[]
@@ -79,7 +87,19 @@ function AddButton({ existingFavorites, onAdd }: AddButtonProps) {
             transition={{ type: 'spring', stiffness: 400, damping: 28, mass: 0.6 }}
             style={{ transformOrigin: 'top right' }}
           >
-            <AddFavoriteForm existingFavorites={existingFavorites} onAdd={onAdd} onClose={close} />
+            <Suspense
+              fallback={
+                <p role="status" className="p-4">
+                  {t('common.loading')}
+                </p>
+              }
+            >
+              <AddFavoriteForm
+                existingFavorites={existingFavorites}
+                onAdd={onAdd}
+                onClose={close}
+              />
+            </Suspense>
           </motion.div>
         )}
       </AnimatePresence>
