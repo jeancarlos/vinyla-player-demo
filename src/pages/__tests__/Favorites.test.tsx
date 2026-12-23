@@ -34,7 +34,6 @@ vi.mock('@/components/favorites/AddFavoriteForm', () => ({
     onAdd,
   }: {
     onClose: () => void
-    existingFavorites: Track[]
     onAdd: (t: Track, n?: string) => boolean
   }) => (
     <div data-testid="add-favorite-form">

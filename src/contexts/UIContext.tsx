@@ -1,16 +1,16 @@
-import React, { createContext, useReducer, useEffect } from 'react'
+import { createContext, useReducer, useEffect, type Dispatch, type ReactNode } from 'react'
 import { uiReducer, initialUIState, type UIState, type UIAction } from './uiReducer'
 import { STORAGE_KEYS } from '@/lib/storageKeys'
 import i18n from '@/lib/i18n'
 
 interface UIContextValue {
   state: UIState
-  dispatch: React.Dispatch<UIAction>
+  dispatch: Dispatch<UIAction>
 }
 
 export const UIContext = createContext<UIContextValue | null>(null)
 
-export function UIProvider({ children }: { children: React.ReactNode }) {
+export function UIProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(uiReducer, initialUIState)
 
   useEffect(() => {

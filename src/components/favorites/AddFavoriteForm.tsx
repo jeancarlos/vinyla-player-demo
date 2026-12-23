@@ -31,7 +31,7 @@ export function AddFavoriteForm({ existingFavorites, onAdd, onClose }: AddFavori
     () =>
       z.object({
         track: z.custom<Track>((val) => val !== null && typeof val === 'object' && 'uri' in val, {
-          message: t('favorites.trackRequired'),
+          error: t('favorites.trackRequired'),
         }),
         note: z.string().max(MAX_NOTE_LENGTH, t('favorites.noteTooLong')),
       }),

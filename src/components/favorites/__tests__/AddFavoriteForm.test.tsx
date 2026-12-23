@@ -35,7 +35,6 @@ vi.mock('@/components/favorites/TrackAutocomplete', () => ({
     id?: string
     onChange: (t: Track | null) => void
     value: Track | null
-    onBlur: () => void
     error?: string
   }) =>
     value ? (
